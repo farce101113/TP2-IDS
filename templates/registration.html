@@ -1,0 +1,221 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Evento MTB Rural - Unidos por el Deporte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="site-header">
+        <div class="header-container">
+            <!-- Logo + Título -->
+            <div class="logo-title">
+                <a href="{{ url_for('indice') }}" class="logo-link">
+                    <img src="{{ url_for('static', filename='images/escudo.png') }}" 
+                         alt="Logo del evento" class="header-logo">
+                    <span class="event-name">Club Social y Deportivo Unidos por el Deporte</span>
+                </a>
+            </div>
+
+            <!-- Navegación -->
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="{{ url_for('indice') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('formulario') }}">Inscripción</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="info-evento" class="info-evento-container">
+            <h1 class="titulo-info">Inscripción al Rally MTB 2025</h1>
+        <!-- Contenedor principal del formulario y descripción -->
+        <div class="form-wrapper">
+    
+            <!-- Descripción del evento y costos -->
+            <div class="form-descripcion">
+                <h2>Rally MTB 2025</h2>
+                <p>Participá de la Carrera Rural de Tandil organizada por <strong>Club Unidos por el Deporte</strong>.</p>
+    
+                <div class="costos">
+                    <h3>Costos</h3>
+                    <div class="costo-item">
+                        <h4>Carrera Corta (30 km)</h4>
+                        <ul>
+                            <li>$20.000</li>
+                        </ul>
+                    </div>
+                    <div class="costo-item">
+                        <h4>Carrera Larga (80 km)</h4>
+                        <ul>
+                            <li>$30.000</li>
+                        </ul>
+                    </div>
+                </div>
+    
+                <div class="pagos">
+                    <p><strong>Datos para el pago:</strong></p>
+                    <ul>
+                        <li>CBU: 0720458020000000362090</li>
+                        <li>CUIT: 22-40141587-5</li>
+                        <li>Alias: rally.mtb.2025</li>
+                        <li>Titular: Club Unidos por el Deporte</li>
+                    </ul>
+
+                </div>
+            </div>
+    
+            <!-- Formulario de inscripción -->
+            <section id="info-evento" class="info-evento-container">
+                <h1 class="titulo-info">Formulario de inscripción</h1>
+                <form id="miFormulario" action="{{ url_for('inscripcion') }}" method="post" enctype="multipart/form-data" novalidate>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+    
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" required>
+    
+                    <label for="dni">DNI:</label>
+                    <input type="text" id="dni" name="dni" inputmode="numeric" pattern="\d+" required>
+    
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+    
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+    
+                    <label for="fecha_nacimiento">Fecha de Nacimiento:</label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+    
+                    <label for="modalidad">Modalidad:</label>
+                    <select id="modalidad" name="modalidad" required>
+                        <option value="" disabled selected>-- Selecciona una modalidad --</option>
+                        <option value="Corta">Corta (30 km)</option>
+                        <option value="Larga">Larga (80 km)</option>
+                    </select>
+
+                    <label for="deslinde">Adjuntá tu deslinde firmado (PDF):</label>
+                    <input type="file" id="deslinde" name="deslinde" accept=".pdf" required>
+
+                    <label for="comprobante">Adjuntá el comprobante de pago (PDF):</label>
+                    <input type="file" id="comprobante" name="comprobante" accept=".pdf" required>
+    
+                    <input type="submit" value="Enviar" id="btnEnviar" disabled>
+                </form>
+            </section>
+        </div>
+    </section>
+    </main>
+
+       <!-- ===== FOOTER ===== -->
+       <footer id="footer">
+        <div class="container" id="contacto">
+            <div class="row">
+                <!-- Información de contacto -->
+                <div class="col-6 col-12-medium">
+                    <h3>Contacto</h3>
+                    <ul class="contact-list">
+                        <li>
+                            WhatsApp:
+                            <a href="https://wa.me/5491123456789" target="_blank">
+                                +54 9 11 2345 6789
+                                <img class="logo-footer"
+                                     src="{{ url_for('static', filename='images/whatsapp.png') }}">
+                            </a>
+                        </li>
+                        <li>
+                            Email:
+                            <a href="mailto:info@clubunidos.com">
+                                info@clubunidos.com
+                                <img class="logo-footer"
+                                     src="{{ url_for('static', filename='images/correo.png') }}">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Enlaces útiles -->
+                <div class="col-6 col-12-medium">
+                    <h3>Enlaces útiles</h3>
+                    <ul class="link-list">
+                        <li><a href="{{ url_for('indice') }}">Inicio</a></li>
+                        <li><a href="{{ url_for('formulario') }}">Formulario de inscripción</a></li>
+                        <li><a href="{{ url_for('static', filename='docs/reglamento.pdf') }}" target="_blank">Reglamento</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Redes sociales -->
+            <div class="row">
+                <div class="col-12">
+                    <ul class="social-list">
+                        <li>
+                            <a href="#">
+                                <img class="logo-footer"
+                                     src="{{ url_for('static', filename='images/facebook.png') }}">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <img class="logo-footer"
+                                     src="{{ url_for('static', filename='images/instagram.png') }}">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <img class="logo-footer"
+                                     src="{{ url_for('static', filename='images/youtube.png') }}">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 Club Unidos por el Deporte. Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- SCRIPT: seguro, espera al DOM y evita errores -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('miFormulario');
+        const btn = document.getElementById('btnEnviar');
+    
+        if (!form || !btn) return;
+    
+        function validarYActualizarBoton() {
+            const valido = form.checkValidity();
+            const deslinde = document.getElementById('deslinde').files.length > 0;
+            const comprobante = document.getElementById('comprobante').files.length > 0;
+            btn.disabled = !(valido && deslinde && comprobante);
+        }
+    
+        validarYActualizarBoton();
+    
+        form.addEventListener('input', validarYActualizarBoton);
+        form.addEventListener('change', validarYActualizarBoton);
+    
+        form.addEventListener('submit', function (e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                form.reportValidity();
+                return;
+            }
+        });
+    });
+    </script>
+
+  
+
+</body>
+</html>
+
